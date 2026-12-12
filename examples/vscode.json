@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "finray-open-data": {
+      "type": "http",
+      "url": "https://finray.tech/mcp"
+    }
+  }
+}

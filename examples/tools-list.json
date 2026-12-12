@@ -1,0 +1,173 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "search_licensed_firms",
+        "title": "Search firm register entries",
+        "description": "Search e-money institutions, payment institutions, MiCA crypto-asset service providers and Swiss FinTech licence holders from the EBA, ESMA and FINMA registers. Public data only. Returns the finray.tech page, the source register, the snapshot date and a cite_as line. A result is a register entry, not a confirmation of a current licence: status_note can record a revocation, liquidation or an ended authorisation, so read it before you describe a firm.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Words of the firm name, or a licence identifier such as an LEI."
+            },
+            "country": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Home country as an ISO 3166-1 alpha-2 code, for example DE."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "emi",
+                "pi",
+                "casp",
+                "fintech_licence"
+              ],
+              "description": "emi, pi (payment institution, AISP or exempted EMI), casp or fintech_licence."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "description": "How many firms to return, from 1 to 50. Default 10."
+            }
+          },
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Search firm register entries",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "get_licensed_firm",
+        "title": "Get one firm register entry",
+        "description": "Get one register entry by the slug that search_licensed_firms returns. status_note can record a revocation, liquidation or an ended authorisation, so read it before you describe the firm. Public data only.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "The slug of the firm, for example emi-paysera-lt-uab."
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Get one firm register entry",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "list_licence_changes",
+        "title": "List licence changes",
+        "description": "List changes found between weekly register snapshots (firm added or removed, status, host countries, name), newest first. A removal means absence from a snapshot, not a licence decision. Public data only.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "since": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Only changes up to this date or later, as YYYY-MM-DD."
+            },
+            "country": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "ISO 3166-1 alpha-2 code, for example DE."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25,
+              "description": "How many changes to return, from 1 to 50. Default 25."
+            }
+          },
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "List licence changes",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "lookup_iso20022_reason_code",
+        "title": "Look up an ISO 20022 reason code",
+        "description": "Look up one ISO 20022 reject, return or recall reason code, such as AC04: its name, the meaning in Finray's words, the messages that carry it and the networks that list it. Public data only.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "The four-character code, for example AC04."
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Look up an ISO 20022 reason code",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "search_iso20022_reason_codes",
+        "title": "Search ISO 20022 reason codes",
+        "description": "Search ISO 20022 reason codes by words, for example closed account or timeout. Public data only.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Words to search for."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "default": 10,
+              "description": "How many codes to return, from 1 to 25. Default 10."
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "title": "Search ISO 20022 reason codes",
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      }
+    ]
+  }
+}
